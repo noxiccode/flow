@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="FLOW — личный список задач.">
+  <title>FLOW — список задач</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="./" aria-label="FLOW, главная"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h16M3 10h11M3 15h7m3 2 3 3 6-7"/></svg>flow</a>
+    </header>
+    <main class="workspace">
+      <section class="summary" aria-labelledby="heading">
+        <h1 id="heading">Мои<br>задачи.</h1>
+        <div class="big-stat"><strong id="remaining" class="count">00</strong><span>осталось</span></div>
+        <div class="progress-block">
+          <div class="progress-meta" aria-hidden="true"><span>Выполнено</span><span id="progress-text">0 из 0</span></div>
+          <div id="progress" class="progress-track" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Нет задач"><div id="progress-fill"></div></div>
+        </div>
+      </section>
+      <section class="task-panel" aria-labelledby="list-heading">
+        <form id="add-form" class="add-form">
+          <label class="sr-only" for="task-input">Новая задача</label>
+          <input id="task-input" name="title" type="text" placeholder="Новая задача" maxlength="160" required autocomplete="off" aria-describedby="form-error">
+          <button class="add-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Добавить</span></button>
+        </form>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="list-top">
+          <h2 id="list-heading">Список / <span id="all-count">00</span></h2>
+          <div class="filters" role="group" aria-label="Фильтр задач">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="active" aria-pressed="false">Активные</button>
+            <button type="button" class="filter" data-filter="completed" aria-pressed="false">Готово</button>
+          </div>
+        </div>
+        <ul id="task-list" class="task-list" aria-label="Задачи"></ul>
+        <div id="empty" class="empty">
+          <p id="empty-title">Пока нет задач.</p>
+          <p id="empty-detail">Добавьте первую задачу выше.</p>
+        </div>
+        <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+        <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+  <noscript>Для работы списка задач необходимо включить JavaScript.</noscript>
+</body>
+</html>
